@@ -2,14 +2,11 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-import { connectDB } from "#/config/db";
-import { ENV } from "#/config/env";
 import { rateLimiter } from "./middlewares/rateLimiter";
 import errorHandler from "#/middlewares/errorHandler";
 import urlroutes from "#/routes/urlRoutes";
 import { redirectToOriginalUrl } from "./controllers/urlController";
 const app = express();
-connectDB();
 app.use(helmet()); //security best practices
 app.use(morgan("dev")); //logging middleware
 //app.use(cors({ origin: ENV.FRONTEND_URL })); //enable CORS for frontend URL
